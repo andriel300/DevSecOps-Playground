@@ -1,5 +1,5 @@
 // =============================================================================
-// Remediated: Data Models
+// Secured: Data Models
 // =============================================================================
 // Models use proper types and NEVER expose sensitive fields like passwords
 // in JSON responses.

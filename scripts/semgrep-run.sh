@@ -3,12 +3,12 @@
 # Semgrep Security Scanner
 # =============================================================================
 # Runs custom Semgrep rules against the codebase, comparing results between
-# the vulnerable and remediated API versions.
+# the vulnerable and secured API versions.
 #
 # Usage:
 #   bash scripts/semgrep-run.sh              # Run against both versions
 #   bash scripts/semgrep-run.sh vulnerable   # Run against vulnerable only
-#   bash scripts/semgrep-run.sh remediated   # Run against remediated only
+#   bash scripts/semgrep-run.sh secured   # Run against secured only
 # =============================================================================
 
 set -euo pipefail
@@ -73,8 +73,8 @@ if [ "$TARGET" = "vulnerable" ] || [ "$TARGET" = "both" ]; then
     echo ""
 fi
 
-if [ "$TARGET" = "remediated" ] || [ "$TARGET" = "both" ]; then
-    run_semgrep "remediated" "Remediated API"
+if [ "$TARGET" = "secured" ] || [ "$TARGET" = "both" ]; then
+    run_semgrep "secured" "Remediated API"
     echo ""
 fi
 
@@ -93,7 +93,7 @@ except:
     REM_COUNT=$(python3 -c "
 import json
 try:
-    with open('$REPORTS_DIR/semgrep-remediated.json') as f:
+    with open('$REPORTS_DIR/semgrep-secured.json') as f:
         data = json.load(f)
     print(len(data.get('results', [])))
 except:
@@ -104,7 +104,7 @@ except:
     echo -e "${CYAN}  Semgrep Summary${NC}"
     echo -e "${CYAN}══════════════════════════════════════════════════════════${NC}"
     echo -e "  Vulnerable API:  ${RED}$VULN_COUNT issues${NC}"
-    echo -e "  Remediated API:  ${GREEN}$REM_COUNT issues${NC}"
+    echo -e "  Secured API:  ${GREEN}$REM_COUNT issues${NC}"
     echo ""
 
     if [ "$VULN_COUNT" -gt "$REM_COUNT" ]; then

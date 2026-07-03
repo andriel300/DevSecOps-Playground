@@ -4,59 +4,59 @@ Complete mapping of all vulnerabilities in this project to the OWASP Top 10 Web 
 
 ---
 
-## A01:2021 – Broken Access Control
+## A01:2021 - Broken Access Control
 
 | Aspect | Vulnerable | Remediated |
 |--------|-----------|------------|
 | **Issue** | No authentication on user/product endpoints | JWT middleware + role-based access control |
 | **Example** | `GET /api/users` returns all users + passwords | Requires valid JWT; user details require admin |
-| **Code** | `vulnerable/main.go:144-150` | `remediated/middleware.go:110-140` |
+| **Code** | `vulnerable/main.go:144-150` | `secured/middleware.go:110-140` |
 
 ---
 
-## A02:2021 – Cryptographic Failures
+## A02:2021 - Cryptographic Failures
 
 | Aspect | Vulnerable | Remediated |
 |--------|-----------|------------|
 | **Issue** | Plain text passwords, hardcoded JWT secret | bcrypt hashing, env-based secret (min 32 chars) |
 | **Example** | Password `"admin123"` stored as-is | `bcrypt.GenerateFromPassword()` with cost factor |
-| **Code** | `vulnerable/main.go:23,54` | `remediated/database.go:100-112` |
+| **Code** | `vulnerable/main.go:23,54` | `secured/database.go:100-112` |
 
 ---
 
-## A03:2021 – Injection
+## A03:2021 - Injection
 
 | Aspect | Vulnerable | Remediated |
 |--------|-----------|------------|
 | **Issue** | SQL Injection via string concatenation | Parameterized queries with `?` placeholders |
 | **Example** | `fmt.Sprintf("WHERE id = %s", userID)` | `db.QueryRow("WHERE id = ?", id)` |
 | **Exploit** | `GET /api/users/1 UNION SELECT * FROM users--` | No injection possible |
-| **Code** | `vulnerable/main.go:210-215` | `remediated/database.go:140-148` |
+| **Code** | `vulnerable/main.go:210-215` | `secured/database.go:140-148` |
 
 ---
 
-## A04:2021 – Insecure Design
+## A04:2021 - Insecure Design
 
 | Aspect | Vulnerable | Remediated |
 |--------|-----------|------------|
 | **Issue** | No input validation, `map[string]interface{}` parsing | DTO pattern with strict validation |
 | **Example** | `data["username"].(string)` panics on missing field | `req.Validate()` checks all fields |
-| **Code** | `vulnerable/main.go:180-190` | `remediated/dto.go:45-80` |
+| **Code** | `vulnerable/main.go:180-190` | `secured/dto.go:45-80` |
 
 ---
 
-## A05:2021 – Security Misconfiguration
+## A05:2021 - Security Misconfiguration
 
 | Aspect | Vulnerable | Remediated |
 |--------|-----------|------------|
 | **Issue** | Stack trace exposure, no security headers, debug endpoint | Generic errors, full security headers, no debug |
 | **Example** | `panic(fmt.Sprintf("Error: %v", err))` | `writeJSON(w, 500, NewInternalError())` |
 | **Headers** | None | HSTS, CSP, X-Frame-Options, X-Content-Type-Options |
-| **Code** | `vulnerable/main.go:76,280-305` | `remediated/middleware.go:190-205` |
+| **Code** | `vulnerable/main.go:76,280-305` | `secured/middleware.go:190-205` |
 
 ---
 
-## A06:2021 – Vulnerable & Outdated Components
+## A06:2021 - Vulnerable & Outdated Components
 
 | Aspect | Vulnerable | Remediated |
 |--------|-----------|------------|
@@ -66,38 +66,38 @@ Complete mapping of all vulnerabilities in this project to the OWASP Top 10 Web 
 
 ---
 
-## A07:2021 – Identification & Authentication Failures
+## A07:2021 - Identification & Authentication Failures
 
 | Aspect | Vulnerable | Remediated |
 |--------|-----------|------------|
 | **Issue** | Weak passwords accepted, JWT never expires | Strong password policy, JWT with expiration |
 | **Example** | Password `"abc"` is valid | Enforces 8+ chars, upper+lower+digit |
 | **JWT** | Token valid forever | Default 60 min expiration |
-| **Code** | `vulnerable/main.go:245-255` | `remediated/middleware.go:50-70` |
+| **Code** | `vulnerable/main.go:245-255` | `secured/middleware.go:50-70` |
 
 ---
 
-## A08:2021 – Software & Data Integrity Failures
+## A08:2021 - Software & Data Integrity Failures
 
 | Aspect | Vulnerable | Remediated |
 |--------|-----------|------------|
 | **Issue** | Weak JWT signing, "none" algorithm attack possible | HMAC-SHA256 with constant-time comparison |
 | **Example** | Custom base64 "JWT" without proper signing | `crypto/hmac` + `crypto/sha256` |
-| **Code** | `vulnerable/main.go:257-280` | `remediated/middleware.go:35-80` |
+| **Code** | `vulnerable/main.go:257-280` | `secured/middleware.go:35-80` |
 
 ---
 
-## A09:2021 – Security Logging & Monitoring Failures
+## A09:2021 - Security Logging & Monitoring Failures
 
 | Aspect | Vulnerable | Remediated |
 |--------|-----------|------------|
 | **Issue** | No logging at all | Structured request logging + audit trails |
 | **Example** | Silent failures | `[AUDIT] failed login attempt for: user` |
-| **Code** | Missing entirely | `remediated/middleware.go:220-245` |
+| **Code** | Missing entirely | `secured/middleware.go:220-245` |
 
 ---
 
-## A10:2021 – Server-Side Request Forgery (SSRF)
+## A10:2021 - Server-Side Request Forgery (SSRF)
 
 | Aspect | Vulnerable | Remediated |
 |--------|-----------|------------|

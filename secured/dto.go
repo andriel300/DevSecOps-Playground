@@ -1,5 +1,5 @@
 // =============================================================================
-// Remediated: DTOs with Input Validation
+// Secured: DTOs with Input Validation
 // =============================================================================
 // All API inputs are validated with strict rules.
 // Uses struct field tags for declarative validation rules.

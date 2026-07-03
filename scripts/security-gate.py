@@ -19,9 +19,9 @@ REPORTS_DIR = sys.argv[1] if len(sys.argv) > 1 else "reports"
 
 def check_gosec():
     """Check gosec JSON output for HIGH/CRITICAL issues."""
-    path = os.path.join(REPORTS_DIR, "sast-remediated.json")
+    path = os.path.join(REPORTS_DIR, "sast-secured.json")
     if not os.path.exists(path):
-        print("  [SKIP] sast-remediated.json not found")
+        print("  [SKIP] sast-secured.json not found")
         return True
 
     with open(path) as f:
@@ -38,7 +38,7 @@ def check_gosec():
             print(f"         [{i['severity']}] {i['details']} ({i['file']}:{i['line']})")
         return False
 
-    print("  [PASS] gosec: no HIGH/CRITICAL issues in remediated code")
+    print("  [PASS] gosec: no HIGH/CRITICAL issues in secured code")
     return True
 
 

@@ -1,5 +1,5 @@
 // =============================================================================
-// Remediated: Database Layer
+// Secured: Database Layer
 // =============================================================================
 // All queries use parameterized statements to prevent SQL injection.
 // Passwords are hashed with bcrypt before storage.

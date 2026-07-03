@@ -1,5 +1,5 @@
 // =============================================================================
-// Remediated: HTTP Handlers
+// Secured: HTTP Handlers
 // =============================================================================
 // All handlers use:
 //   - Proper input validation via DTOs
@@ -67,7 +67,7 @@ func (s *Server) Handler() http.Handler {
 func (s *Server) handleHealth(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]string{
 		"status":    "ok",
-		"version":   "remediated-1.0",
+		"version":   "secured-1.0",
 		"timestamp": time.Now().UTC().Format(time.RFC3339),
 	})
 }

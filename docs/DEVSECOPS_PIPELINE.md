@@ -59,7 +59,7 @@ This document describes how to integrate this project into a DevSecOps CI/CD pip
 # GitHub Actions example
 - name: Start API
   run: |
-    make run-remediated &
+    make run-secured &
     sleep 3
     bash scripts/scan.sh dast http://localhost:8081
 ```
@@ -133,13 +133,13 @@ jobs:
     - name: Build
       run: |
         go build -o /dev/null ./vulnerable
-        go build -o /dev/null ./remediated
+        go build -o /dev/null ./secured
 
     - name: Start server for DAST
       run: |
         JWT_SECRET=$(openssl rand -hex 32) \
         PORT=8081 \
-        go run ./remediated &
+        go run ./secured &
         sleep 3
 
     - name: DAST tests
@@ -188,8 +188,8 @@ All scan results are saved to the `reports/` directory:
 reports/
 ├── sast-vulnerable.json        # gosec results for vulnerable API
 ├── sast-vulnerable-table.txt   # Human-readable gosec output
-├── sast-remediated.json        # gosec results for remediated API
-├── sast-remediated-table.txt   # Human-readable gosec output
+├── sast-secured.json        # gosec results for secured API
+├── sast-secured-table.txt   # Human-readable gosec output
 ├── sca-report.txt              # govulncheck results
 └── trivy-report.txt           # Trivy filesystem scan
 ```

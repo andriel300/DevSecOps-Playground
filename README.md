@@ -25,15 +25,15 @@
 
 This project demonstrates the complete DevSecOps lifecycle:
 
-1. **Vulnerable API** — A Go REST API with 10 intentional OWASP Top 10 vulnerabilities
-2. **Security Scanning** — Automated SAST, SCA, and DAST analysis
-3. **Remediated API** — The same API with all vulnerabilities fixed
+1. **Vulnerable API** - A Go REST API with 10 intentional OWASP Top 10 vulnerabilities
+2. **Security Scanning** - Automated SAST, SCA, and DAST analysis
+3. **Remediated API** - The same API with all vulnerabilities fixed
 
 Perfect for:
-- **Portfolio** — Showcase DevSecOps expertise to recruiters
-- **Learning** — Understand OWASP Top 10 in real code
-- **Training** — Security awareness for development teams
-- **Interview prep** — Demonstrate security knowledge in action
+- **Portfolio** - Showcase DevSecOps expertise to recruiters
+- **Learning** - Understand OWASP Top 10 in real code
+- **Training** - Security awareness for development teams
+- **Interview prep** - Demonstrate security knowledge in action
 
 ---
 
@@ -45,7 +45,7 @@ DevSecOps-Playground/
 ├── vulnerable/              # Vulnerable version (intentionally insecure)
 │   └── main.go             # Single-file API with ALL vulnerabilities
 │
-├── remediated/              # Remediated version (properly secured)
+├── secured/              # Remediated version (properly secured)
 │   ├── main.go             # Entry point with graceful shutdown
 │   ├── config.go           # Environment-based configuration
 │   ├── database.go         # Parameterized database queries
@@ -101,13 +101,13 @@ make run-vulnerable
 # The vulnerable API will start on http://localhost:8080
 ```
 
-### Run the Remediated API
+### Run the Secured API
 
 ```bash
-# Terminal 1: Start the remediated API
-make run-remediated
+# Terminal 1: Start the secured API
+make run-secured
 
-# The remediated API will start on http://localhost:8081
+# The secured API will start on http://localhost:8081
 ```
 
 ---
@@ -140,12 +140,12 @@ make security-all
 [*] Running gosec on vulnerable/...
 [OK] gosec scan complete for vulnerable/
 
-[*] Running gosec on remediated/...
-[OK] gosec scan complete for remediated/
+[*] Running gosec on secured/...
+[OK] gosec scan complete for secured/
 
 [*] Vulnerability Count Summary (gosec):
   Vulnerable API:  8 issues
-  Remediated API:  0 issues
+  Secured API:  0 issues
 ```
 
 ---
@@ -200,9 +200,9 @@ make security-all
 
 ## Further Reading
 
-- [OWASP Top 10 2021](https://owasp.org/www-project-top-ten/) — Official documentation
+- [OWASP Top 10 2021](https://owasp.org/www-project-top-ten/) - Official documentation
 - [OWASP Go Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Go_Security_Cheat_Sheet.html)
-- [Go Security Policy](https://go.dev/security/) — Official Go security practices
+- [Go Security Policy](https://go.dev/security/) - Official Go security practices
 - [Trivy Documentation](https://aquasecurity.github.io/trivy/)
 
 ---

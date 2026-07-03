@@ -1,5 +1,5 @@
 // =============================================================================
-// Remediated: Configuration Management
+// Secured: Configuration Management
 // =============================================================================
 // All secrets come from environment variables, never hardcoded.
 // Uses Config struct with safe defaults and validation.

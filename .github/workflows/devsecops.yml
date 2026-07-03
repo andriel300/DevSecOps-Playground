@@ -2,11 +2,11 @@
 # Triggers: push / pull_request to main, manual dispatch
 #
 # Stages:
-#   1. SAST - gosec static analysis (vulnerable vs remediated)
+#   1. SAST - gosec static analysis (vulnerable vs secured)
 #   2. SCA  - govulncheck dependency scan
 #   3. Trivy - filesystem vulnerability scan
 #   4. Build - compile both APIs
-#   5. DAST - dynamic tests against remediated API
+#   5. DAST - dynamic tests against secured API
 #   6. Gate - fail on high/critical issues
 #   7. Reports - upload artifacts
 
@@ -57,16 +57,16 @@ jobs:
           gosec -fmt=json -out=reports/sast-vulnerable.json ./vulnerable/...
           gosec -fmt=table -out=reports/sast-vulnerable-table.txt ./vulnerable/...
 
-      - name: SAST - gosec remediated API
+      - name: SAST - gosec secured API
         continue-on-error: true
         run: |
-          gosec -fmt=json -out=reports/sast-remediated.json ./remediated/...
-          gosec -fmt=table -out=reports/sast-remediated-table.txt ./remediated/...
+          gosec -fmt=json -out=reports/sast-secured.json ./secured/...
+          gosec -fmt=table -out=reports/sast-secured-table.txt ./secured/...
 
       - name: SAST comparison
         run: |
           V=$(python3 -c "import json; d=json.load(open('reports/sast-vulnerable.json')); print(len(d.get('Issues',[])))" 2>/dev/null || echo "0")
-          R=$(python3 -c "import json; d=json.load(open('reports/sast-remediated.json')); print(len(d.get('Issues',[])))" 2>/dev/null || echo "0")
+          R=$(python3 -c "import json; d=json.load(open('reports/sast-secured.json')); print(len(d.get('Issues',[])))" 2>/dev/null || echo "0")
           echo "## SAST Results" >> $GITHUB_STEP_SUMMARY
           echo "| Version | Issues |" >> $GITHUB_STEP_SUMMARY
           echo "|---------|--------|" >> $GITHUB_STEP_SUMMARY
@@ -111,7 +111,7 @@ jobs:
           echo '```' >> $GITHUB_STEP_SUMMARY
           cat reports/semgrep-vulnerable.txt 2>/dev/null >> $GITHUB_STEP_SUMMARY
           echo '--- Remediated ---' >> $GITHUB_STEP_SUMMARY
-          cat reports/semgrep-remediated.txt 2>/dev/null >> $GITHUB_STEP_SUMMARY
+          cat reports/semgrep-secured.txt 2>/dev/null >> $GITHUB_STEP_SUMMARY
           echo '```' >> $GITHUB_STEP_SUMMARY
 
       - name: Security Gate
@@ -148,8 +148,8 @@ jobs:
       - name: Build vulnerable API
         run: go build -o /tmp/vulnerable-api ./vulnerable
 
-      - name: Build remediated API
-        run: go build -o /tmp/remediated-api ./remediated
+      - name: Build secured API
+        run: go build -o /tmp/secured-api ./secured
 
       - name: Build summary
         run: |
@@ -157,11 +157,11 @@ jobs:
           echo "- Vulnerable: compiled" >> $GITHUB_STEP_SUMMARY
           echo "- Remediated: compiled" >> $GITHUB_STEP_SUMMARY
 
-      - name: Start remediated API
+      - name: Start secured API
         if: github.event_name != 'pull_request'
         run: |
           JWT_SECRET="${{ env.JWT_SECRET }}" PORT=8081 DATABASE_PATH=/tmp/test.db \
-            nohup /tmp/remediated-api > /tmp/api.log 2>&1 &
+            nohup /tmp/secured-api > /tmp/api.log 2>&1 &
           echo "API_PID=$!" >> $GITHUB_ENV
           for i in $(seq 1 10); do
             curl -sf http://localhost:8081/api/health > /dev/null 2>&1 && \

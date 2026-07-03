@@ -1,4 +1,4 @@
-.PHONY: all setup build-vulnerable build-remediated run-vulnerable run-remediated \
+.PHONY: all setup build-vulnerable build-secured run-vulnerable run-secured \
         clean test security-sast security-sca security-trivy security-semgrep security-all \
         dast-sqlmap docs help
 
@@ -12,10 +12,10 @@ DB_PATH   ?= ./app.db
 # =============================================================================
 # Default target
 # =============================================================================
-all: setup build-vulnerable build-remediated
+all: setup build-vulnerable build-secured
 	@echo "[OK] All builds complete!"
 	@echo "   Run 'make run-vulnerable' for the vulnerable API (port $(PORT_VULN))"
-	@echo "   Run 'make run-remediated' for the remediated API (port $(PORT_REM))"
+	@echo "   Run 'make run-secured' for the secured API (port $(PORT_REM))"
 
 # =============================================================================
 # Setup
@@ -33,10 +33,10 @@ build-vulnerable:
 	go build -o /tmp/vulnerable-api ./vulnerable
 	@echo "[OK] Vulnerable API built"
 
-build-remediated:
-	@echo " Building remediated API..."
-	go build -o /tmp/remediated-api ./remediated
-	@echo "[OK] Remediated API built"
+build-secured:
+	@echo " Building secured API..."
+	go build -o /tmp/secured-api ./secured
+	@echo "[OK] Secured API built"
 
 # =============================================================================
 # Run
@@ -45,10 +45,10 @@ run-vulnerable:
 	@echo " Running vulnerable API on :$(PORT_VULN)..."
 	PORT=$(PORT_VULN) JWT_SECRET=super-secret-key go run ./vulnerable
 
-run-remediated:
-	@echo " Running remediated API on :$(PORT_REM)..."
+run-secured:
+	@echo " Running secured API on :$(PORT_REM)..."
 	PORT=$(PORT_REM) JWT_SECRET=change-me-in-production-use-a-long-random-string \
-		DATABASE_PATH=$(DB_PATH) go run ./remediated
+		DATABASE_PATH=$(DB_PATH) go run ./secured
 
 # =============================================================================
 # Security Scanning
@@ -106,7 +106,7 @@ test:
 # =============================================================================
 clean:
 	@echo " Cleaning..."
-	rm -rf vulnerable/vulnerable remediated/remediated
+	rm -rf vulnerable/vulnerable secured/secured
 	rm -rf reports/
 	rm -f *.db *.sqlite *.sqlite3
 	@echo "[OK] Clean complete"
@@ -129,7 +129,7 @@ help:
 	@echo ""
 	@echo "Run:"
 	@echo "  make run-vulnerable   - Start vulnerable API on :$(PORT_VULN)"
-	@echo "  make run-remediated   - Start remediated API on :$(PORT_REM)"
+	@echo "  make run-secured   - Start secured API on :$(PORT_REM)"
 	@echo ""
 	@echo "Security Scanning:"
 	@echo "  make security-sast    - SAST with gosec + staticcheck"

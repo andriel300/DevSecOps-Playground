@@ -1,6 +1,6 @@
 # Vulnerabilities Reference
 
-This document details every intentional vulnerability in the `vulnerable/` API and how they are fixed in the `remediated/` version.
+This document details every intentional vulnerability in the `vulnerable/` API and how they are fixed in the `secured/` version.
 
 ---
 

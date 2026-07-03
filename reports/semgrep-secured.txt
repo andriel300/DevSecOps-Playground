@@ -4,7 +4,7 @@
 │ 9 Code Findings │
 └─────────────────┘
  
- remediated/database.go
+ secured/database.go
  rules.go-bcrypt-not-used
  [Blocking]
  bcrypt is imported but appears unused in password hashing contexts. All passwords MUST be hashed
@@ -27,7 +27,7 @@
  
  252┆ return db.GetUserByID(int(id))
  
- remediated/dto.go
+ secured/dto.go
  rules.go-password-in-json-response
  [Blocking]
  Password or secret field included in JSON response. Never return passwords, tokens, or hashes in API
@@ -37,7 +37,7 @@
  ⋮┆----------------------------------------
  103┆ Password string `json:"password"`
  
- remediated/handlers.go
+ secured/handlers.go
  rules.go-no-auth-on-mux-route
  [Blocking]
  API handler registered on mux without explicit authentication middleware. Sensitive endpoints should
@@ -57,7 +57,7 @@
  
  229┆ user, err := s.db.GetUserByID(id)
  
- remediated/middleware.go
+ secured/middleware.go
  rules.go-unvalidated-json-body
  [Blocking]
  Missing input validation after JSON unmarshal. API input should be validated before processing.

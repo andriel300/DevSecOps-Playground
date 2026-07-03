@@ -37,17 +37,17 @@ run_sast() {
     gosec -fmt=table -out="$REPORTS_DIR/sast-vulnerable-table.txt" ./vulnerable/ 2>&1 || true
     echo -e "${GREEN}[OK] gosec scan complete for vulnerable/${NC}"
 
-    echo -e "\n${YELLOW}[*] Running gosec on remediated/...${NC}"
-    gosec -fmt=json -out="$REPORTS_DIR/sast-remediated.json" ./remediated/ 2>&1 || true
-    gosec -fmt=table -out="$REPORTS_DIR/sast-remediated-table.txt" ./remediated/ 2>&1 || true
-    echo -e "${GREEN}[OK] gosec scan complete for remediated/${NC}"
+    echo -e "\n${YELLOW}[*] Running gosec on secured/...${NC}"
+    gosec -fmt=json -out="$REPORTS_DIR/sast-secured.json" ./secured/ 2>&1 || true
+    gosec -fmt=table -out="$REPORTS_DIR/sast-secured-table.txt" ./secured/ 2>&1 || true
+    echo -e "${GREEN}[OK] gosec scan complete for secured/${NC}"
 
     # Summary
     echo -e "\n${YELLOW}[*] Vulnerability Count Summary (gosec):${NC}"
     VULN_COUNT=$(cat "$REPORTS_DIR/sast-vulnerable.json" 2>/dev/null | python3 -c "import sys,json; d=json.load(sys.stdin); print(len(d.get('Issues',[])))" 2>/dev/null || echo "N/A")
-    REM_COUNT=$(cat "$REPORTS_DIR/sast-remediated.json" 2>/dev/null | python3 -c "import sys,json; d=json.load(sys.stdin); print(len(d.get('Issues',[])))" 2>/dev/null || echo "N/A")
+    REM_COUNT=$(cat "$REPORTS_DIR/sast-secured.json" 2>/dev/null | python3 -c "import sys,json; d=json.load(sys.stdin); print(len(d.get('Issues',[])))" 2>/dev/null || echo "N/A")
     echo -e "  Vulnerable API:  ${RED}$VULN_COUNT issues${NC}"
-    echo -e "  Remediated API: ${GREEN}$REM_COUNT issues${NC}"
+    echo -e "  Secured API: ${GREEN}$REM_COUNT issues${NC}"
     echo -e "\n  Reports saved to: $REPORTS_DIR/"
 }
 

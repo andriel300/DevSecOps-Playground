@@ -2,11 +2,11 @@
 # =============================================================================
 # API Endpoint Testing Script
 # =============================================================================
-# Tests all API endpoints and compares vulnerable vs remediated behavior.
+# Tests all API endpoints and compares vulnerable vs secured behavior.
 #
 # Usage:
 #   bash scripts/test-endpoints.sh http://localhost:8080    # Test vulnerable
-#   bash scripts/test-endpoints.sh http://localhost:8081    # Test remediated
+#   bash scripts/test-endpoints.sh http://localhost:8081    # Test secured
 # =============================================================================
 
 set -euo pipefail
@@ -131,7 +131,7 @@ else
     PASS=$((PASS + 1))
 fi
 
-# 12. Registration with weak password (should fail in remediated)
+# 12. Registration with weak password (should fail in secured)
 echo -n "[ ] Weak password rejection... "
 WEAK_RESPONSE=$(curl -s -w "%{http_code}" -o /tmp/weak-pass.txt \
     -X POST "$BASE_URL/api/register" \

@@ -1,7 +1,7 @@
 // =============================================================================
 // REMEDIATED API - SECURE VERSION
 // =============================================================================
-// This is the remediated version of the API with all security vulnerabilities
+// This is the secured version of the API with all security vulnerabilities
 // fixed. Each remediation addresses specific OWASP Top 10 categories.
 //
 // Fixes applied:
@@ -32,7 +32,7 @@ import (
 
 func main() {
 	log.SetFlags(log.Ldate | log.Ltime | log.Lshortfile)
-	log.Println("  Remediated API starting...")
+	log.Println("  Secured API starting...")
 
 	// =========================================================================
 	// Load configuration from environment variables
@@ -97,7 +97,7 @@ func main() {
 	signal.Notify(quit, syscall.SIGINT, syscall.SIGTERM)
 
 	go func() {
-		log.Printf(" Remediated API listening on :%d", cfg.Port)
+		log.Printf(" Secured API listening on :%d", cfg.Port)
 		log.Printf("   Public endpoints:  /api/health, /api/login, /api/register")
 		log.Printf("   Public endpoints:  GET /api/products, GET /api/products/{id}, GET /api/search")
 		log.Printf("   Auth required:     GET /api/users/me, GET /api/users, GET /api/users/{id}")

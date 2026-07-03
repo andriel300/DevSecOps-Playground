@@ -1,5 +1,5 @@
 // =============================================================================
-// Remediated: Middleware Layer
+// Secured: Middleware Layer
 // =============================================================================
 // Provides security middleware: authentication, CORS, request logging,
 // rate limiting, security headers, and panic recovery.
