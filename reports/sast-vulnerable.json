@@ -1,0 +1,700 @@
+{
+	"Golang errors": {},
+	"Issues": [
+		{
+			"severity": "HIGH",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "918",
+				"url": "https://cwe.mitre.org/data/definitions/918.html"
+			},
+			"rule_id": "G704",
+			"details": "SSRF via taint analysis",
+			"file": "/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go",
+			"code": "656: \n657: \tresp, err := client.Get(targetURL)\n658: \tif err != nil {\n",
+			"line": "657",
+			"column": "25",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "HIGH",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "89",
+				"url": "https://cwe.mitre.org/data/definitions/89.html"
+			},
+			"rule_id": "G701",
+			"details": "SQL injection via taint analysis",
+			"file": "/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go",
+			"code": "460: \n461: \trows, err := db.Query(sqlQuery)\n462: \tif err != nil {\n",
+			"line": "461",
+			"column": "23",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "HIGH",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "89",
+				"url": "https://cwe.mitre.org/data/definitions/89.html"
+			},
+			"rule_id": "G701",
+			"details": "SQL injection via taint analysis",
+			"file": "/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go",
+			"code": "393: \t\t\tquery = fmt.Sprintf(\"SELECT id, name, description, price, category FROM products WHERE category = '%s'\", category)\n394: \t\t\trows, err = db.Query(query)\n395: \t\t} else {\n",
+			"line": "394",
+			"column": "24",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "HIGH",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "89",
+				"url": "https://cwe.mitre.org/data/definitions/89.html"
+			},
+			"rule_id": "G701",
+			"details": "SQL injection via taint analysis",
+			"file": "/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go",
+			"code": "361: \n362: \trow := db.QueryRow(query)\n363: \n",
+			"line": "362",
+			"column": "20",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "HIGH",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "89",
+				"url": "https://cwe.mitre.org/data/definitions/89.html"
+			},
+			"rule_id": "G701",
+			"details": "SQL injection via taint analysis",
+			"file": "/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go",
+			"code": "331: \n332: \trow := db.QueryRow(query)\n333: \n",
+			"line": "332",
+			"column": "20",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "MEDIUM",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "676",
+				"url": "https://cwe.mitre.org/data/definitions/676.html"
+			},
+			"rule_id": "G114",
+			"details": "Use of net/http serve function that has no support for setting timeouts",
+			"file": "/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go",
+			"code": "134: \t// A09: No error logging on server shutdown\n135: \terr = http.ListenAndServe(\":\"+port, corsMiddleware(mux))\n136: \tif err != nil {\n",
+			"line": "135",
+			"column": "8",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "MEDIUM",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "89",
+				"url": "https://cwe.mitre.org/data/definitions/89.html"
+			},
+			"rule_id": "G201",
+			"details": "SQL string formatting",
+			"file": "/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go",
+			"code": "589: \t// A03: SQL Injection in registration\n590: \tquery := fmt.Sprintf(\"INSERT INTO users (username, password, email, role, balance) VALUES ('%s', '%s', '%s', 'user', 0.0)\",\n591: \t\tusername, password, email)\n592: \n",
+			"line": "590-591",
+			"column": "11",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "MEDIUM",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "89",
+				"url": "https://cwe.mitre.org/data/definitions/89.html"
+			},
+			"rule_id": "G201",
+			"details": "SQL string formatting",
+			"file": "/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go",
+			"code": "498: \t// A03: SQL Injection in login\n499: \tquery := fmt.Sprintf(\"SELECT id, username, password, email, role, balance FROM users WHERE username = '%s' AND password = '%s'\",\n500: \t\tcreds.Username, creds.Password)\n501: \n",
+			"line": "499-500",
+			"column": "11",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "MEDIUM",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "89",
+				"url": "https://cwe.mitre.org/data/definitions/89.html"
+			},
+			"rule_id": "G201",
+			"details": "SQL string formatting",
+			"file": "/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go",
+			"code": "457: \t// A03: SQL Injection via search query\n458: \tsqlQuery := fmt.Sprintf(\"SELECT id, name, description, price, category FROM products WHERE name LIKE '%%%s%%' OR description LIKE '%%%s%%'\",\n459: \t\tquery, query)\n460: \n",
+			"line": "458-459",
+			"column": "14",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "MEDIUM",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "89",
+				"url": "https://cwe.mitre.org/data/definitions/89.html"
+			},
+			"rule_id": "G201",
+			"details": "SQL string formatting",
+			"file": "/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go",
+			"code": "435: \t// A03: SQL Injection in INSERT\n436: \tquery := fmt.Sprintf(\"INSERT INTO products (name, description, price, category) VALUES ('%s', '%s', %f, '%s')\",\n437: \t\tp.Name, p.Description, p.Price, p.Category)\n438: \n",
+			"line": "436-437",
+			"column": "11",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "MEDIUM",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "89",
+				"url": "https://cwe.mitre.org/data/definitions/89.html"
+			},
+			"rule_id": "G201",
+			"details": "SQL string formatting",
+			"file": "/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go",
+			"code": "359: \t// A03: SQL Injection\n360: \tquery := fmt.Sprintf(\"SELECT id, name, description, price, category FROM products WHERE id = %s\", productID)\n361: \n",
+			"line": "360",
+			"column": "11",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "MEDIUM",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "89",
+				"url": "https://cwe.mitre.org/data/definitions/89.html"
+			},
+			"rule_id": "G201",
+			"details": "SQL string formatting",
+			"file": "/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go",
+			"code": "329: \t// A03: SQL Injection - string concatenation with user input\n330: \tquery := fmt.Sprintf(\"SELECT id, username, password, email, role, balance FROM users WHERE id = %s\", userID)\n331: \n",
+			"line": "330",
+			"column": "11",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "MEDIUM",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "89",
+				"url": "https://cwe.mitre.org/data/definitions/89.html"
+			},
+			"rule_id": "G201",
+			"details": "SQL string formatting",
+			"file": "/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go",
+			"code": "292: \t// A03: SQL Injection via string concatenation\n293: \tquery := fmt.Sprintf(\"INSERT INTO users (username, password, email, role, balance) VALUES ('%s', '%s', '%s', 'user', 0.0)\",\n294: \t\tescapeSQL(username), escapeSQL(password), escapeSQL(email))\n295: \n",
+			"line": "293-294",
+			"column": "11",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "MEDIUM",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "89",
+				"url": "https://cwe.mitre.org/data/definitions/89.html"
+			},
+			"rule_id": "G201",
+			"details": "SQL string formatting",
+			"file": "/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go",
+			"code": "224: \t\t// A03: SQL Injection via string concatenation\n225: \t\tquery := fmt.Sprintf(\"INSERT OR IGNORE INTO products (name, description, price, category) VALUES ('%s', '%s', %f, '%s')\",\n226: \t\t\tp.name, p.description, p.price, p.category)\n227: \t\tdb.Exec(query)\n",
+			"line": "225-226",
+			"column": "12",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "MEDIUM",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "89",
+				"url": "https://cwe.mitre.org/data/definitions/89.html"
+			},
+			"rule_id": "G201",
+			"details": "SQL string formatting",
+			"file": "/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go",
+			"code": "205: \t\t// A03: SQL Injection via string concatenation\n206: \t\tquery := fmt.Sprintf(\"INSERT OR IGNORE INTO users (username, password, email, role, balance) VALUES ('%s', '%s', '%s', '%s', %f)\",\n207: \t\t\tu.username, u.password, u.email, u.role, u.balance)\n208: \t\tdb.Exec(query)\n",
+			"line": "206-207",
+			"column": "12",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "MEDIUM",
+			"confidence": "MEDIUM",
+			"cwe": {
+				"id": "499",
+				"url": "https://cwe.mitre.org/data/definitions/499.html"
+			},
+			"rule_id": "G117",
+			"details": "Marshaled struct field \"Password\" (JSON key \"password\") matches secret pattern",
+			"file": "/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go",
+			"code": "346: \tw.Header().Set(\"Content-Type\", \"application/json\")\n347: \tjson.NewEncoder(w).Encode(u)\n348: }\n",
+			"line": "347",
+			"column": "2",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "MEDIUM",
+			"confidence": "MEDIUM",
+			"cwe": {
+				"id": "499",
+				"url": "https://cwe.mitre.org/data/definitions/499.html"
+			},
+			"rule_id": "G117",
+			"details": "Marshaled struct field \"Password\" (JSON key \"password\") matches secret pattern",
+			"file": "/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go",
+			"code": "274: \tw.Header().Set(\"Content-Type\", \"application/json\")\n275: \tjson.NewEncoder(w).Encode(users) // A02: passwords in response\n276: }\n",
+			"line": "275",
+			"column": "2",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "LOW",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "117",
+				"url": "https://cwe.mitre.org/data/definitions/117.html"
+			},
+			"rule_id": "G706",
+			"details": "Log injection via taint analysis",
+			"file": "/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go",
+			"code": "128: \n129: \tlog.Printf(\" VULNERABLE API starting on :%s\", port)\n130: \tlog.Printf(\" WARNING: This API has intentional security vulnerabilities!\")\n",
+			"line": "129",
+			"column": "12",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "LOW",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "703",
+				"url": "https://cwe.mitre.org/data/definitions/703.html"
+			},
+			"rule_id": "G104",
+			"details": "Errors unhandled",
+			"file": "/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go",
+			"code": "675: \tw.Header().Set(\"Content-Type\", \"application/json\")\n676: \tjson.NewEncoder(w).Encode(map[string]string{\n677: \t\t\"status\": \"ok\",\n678: \t\t\"version\": \"vulnerable-1.0\",\n679: \t})\n680: }\n",
+			"line": "676-679",
+			"column": "2",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "LOW",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "703",
+				"url": "https://cwe.mitre.org/data/definitions/703.html"
+			},
+			"rule_id": "G104",
+			"details": "Errors unhandled",
+			"file": "/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go",
+			"code": "667: \tw.Header().Set(\"Content-Type\", \"text/plain\")\n668: \tw.Write(body)\n669: }\n",
+			"line": "668",
+			"column": "2",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "LOW",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "703",
+				"url": "https://cwe.mitre.org/data/definitions/703.html"
+			},
+			"rule_id": "G104",
+			"details": "Errors unhandled",
+			"file": "/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go",
+			"code": "624: \n625: \tjson.NewEncoder(w).Encode(info)\n626: }\n",
+			"line": "625",
+			"column": "2",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "LOW",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "703",
+				"url": "https://cwe.mitre.org/data/definitions/703.html"
+			},
+			"rule_id": "G104",
+			"details": "Errors unhandled",
+			"file": "/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go",
+			"code": "600: \tw.WriteHeader(http.StatusCreated)\n601: \tjson.NewEncoder(w).Encode(map[string]string{\n602: \t\t\"message\":  \"Registration successful\",\n603: \t\t\"username\": username,\n604: \t})\n605: }\n",
+			"line": "601-604",
+			"column": "2",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "LOW",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "703",
+				"url": "https://cwe.mitre.org/data/definitions/703.html"
+			},
+			"rule_id": "G104",
+			"details": "Errors unhandled",
+			"file": "/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go",
+			"code": "579: \tvar data map[string]interface{}\n580: \tjson.Unmarshal(body, \u0026data)\n581: \n",
+			"line": "580",
+			"column": "2",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "LOW",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "703",
+				"url": "https://cwe.mitre.org/data/definitions/703.html"
+			},
+			"rule_id": "G104",
+			"details": "Errors unhandled",
+			"file": "/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go",
+			"code": "575: \tbody, _ := io.ReadAll(r.Body)\n576: \tr.Body.Close()\n577: \n",
+			"line": "576",
+			"column": "2",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "LOW",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "703",
+				"url": "https://cwe.mitre.org/data/definitions/703.html"
+			},
+			"rule_id": "G104",
+			"details": "Errors unhandled",
+			"file": "/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go",
+			"code": "559: \t}\n560: \tjson.Unmarshal([]byte(payload), \u0026claims)\n561: \n",
+			"line": "560",
+			"column": "2",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "LOW",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "703",
+				"url": "https://cwe.mitre.org/data/definitions/703.html"
+			},
+			"rule_id": "G104",
+			"details": "Errors unhandled",
+			"file": "/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go",
+			"code": "518: \tw.Header().Set(\"Content-Type\", \"application/json\")\n519: \tjson.NewEncoder(w).Encode(map[string]interface{}{\n520: \t\t\"token\":    token,\n521: \t\t\"username\": u.Username,\n522: \t\t\"role\":     u.Role,\n523: \t})\n524: }\n",
+			"line": "519-523",
+			"column": "2",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "LOW",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "703",
+				"url": "https://cwe.mitre.org/data/definitions/703.html"
+			},
+			"rule_id": "G104",
+			"details": "Errors unhandled",
+			"file": "/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go",
+			"code": "495: \t}\n496: \tjson.Unmarshal(body, \u0026creds)\n497: \n",
+			"line": "496",
+			"column": "2",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "LOW",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "703",
+				"url": "https://cwe.mitre.org/data/definitions/703.html"
+			},
+			"rule_id": "G104",
+			"details": "Errors unhandled",
+			"file": "/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go",
+			"code": "489: \tbody, _ := io.ReadAll(r.Body)\n490: \tr.Body.Close()\n491: \n",
+			"line": "490",
+			"column": "2",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "LOW",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "703",
+				"url": "https://cwe.mitre.org/data/definitions/703.html"
+			},
+			"rule_id": "G104",
+			"details": "Errors unhandled",
+			"file": "/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go",
+			"code": "475: \tw.Header().Set(\"Content-Type\", \"application/json\")\n476: \tjson.NewEncoder(w).Encode(products)\n477: }\n",
+			"line": "476",
+			"column": "2",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "LOW",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "703",
+				"url": "https://cwe.mitre.org/data/definitions/703.html"
+			},
+			"rule_id": "G104",
+			"details": "Errors unhandled",
+			"file": "/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go",
+			"code": "470: \t\tvar p Product\n471: \t\trows.Scan(\u0026p.ID, \u0026p.Name, \u0026p.Description, \u0026p.Price, \u0026p.Category)\n472: \t\tproducts = append(products, p)\n",
+			"line": "471",
+			"column": "3",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "LOW",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "703",
+				"url": "https://cwe.mitre.org/data/definitions/703.html"
+			},
+			"rule_id": "G104",
+			"details": "Errors unhandled",
+			"file": "/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go",
+			"code": "446: \tw.WriteHeader(http.StatusCreated)\n447: \tjson.NewEncoder(w).Encode(map[string]string{\"message\": \"Product created\"})\n448: }\n",
+			"line": "447",
+			"column": "2",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "LOW",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "703",
+				"url": "https://cwe.mitre.org/data/definitions/703.html"
+			},
+			"rule_id": "G104",
+			"details": "Errors unhandled",
+			"file": "/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go",
+			"code": "432: \tvar p Product\n433: \tjson.Unmarshal(body, \u0026p) // A04: No validation!\n434: \n",
+			"line": "433",
+			"column": "2",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "LOW",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "703",
+				"url": "https://cwe.mitre.org/data/definitions/703.html"
+			},
+			"rule_id": "G104",
+			"details": "Errors unhandled",
+			"file": "/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go",
+			"code": "429: \tbody, _ := io.ReadAll(r.Body)\n430: \tr.Body.Close()\n431: \n",
+			"line": "430",
+			"column": "2",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "LOW",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "703",
+				"url": "https://cwe.mitre.org/data/definitions/703.html"
+			},
+			"rule_id": "G104",
+			"details": "Errors unhandled",
+			"file": "/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go",
+			"code": "413: \t\tw.Header().Set(\"Content-Type\", \"application/json\")\n414: \t\tjson.NewEncoder(w).Encode(products)\n415: \t\treturn\n",
+			"line": "414",
+			"column": "3",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "LOW",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "703",
+				"url": "https://cwe.mitre.org/data/definitions/703.html"
+			},
+			"rule_id": "G104",
+			"details": "Errors unhandled",
+			"file": "/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go",
+			"code": "408: \t\t\tvar p Product\n409: \t\t\trows.Scan(\u0026p.ID, \u0026p.Name, \u0026p.Description, \u0026p.Price, \u0026p.Category)\n410: \t\t\tproducts = append(products, p)\n",
+			"line": "409",
+			"column": "4",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "LOW",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "703",
+				"url": "https://cwe.mitre.org/data/definitions/703.html"
+			},
+			"rule_id": "G104",
+			"details": "Errors unhandled",
+			"file": "/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go",
+			"code": "375: \tw.Header().Set(\"Content-Type\", \"application/json\")\n376: \tjson.NewEncoder(w).Encode(p)\n377: }\n",
+			"line": "376",
+			"column": "2",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "LOW",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "703",
+				"url": "https://cwe.mitre.org/data/definitions/703.html"
+			},
+			"rule_id": "G104",
+			"details": "Errors unhandled",
+			"file": "/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go",
+			"code": "346: \tw.Header().Set(\"Content-Type\", \"application/json\")\n347: \tjson.NewEncoder(w).Encode(u)\n348: }\n",
+			"line": "347",
+			"column": "2",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "LOW",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "703",
+				"url": "https://cwe.mitre.org/data/definitions/703.html"
+			},
+			"rule_id": "G104",
+			"details": "Errors unhandled",
+			"file": "/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go",
+			"code": "305: \tw.WriteHeader(http.StatusCreated)\n306: \tjson.NewEncoder(w).Encode(map[string]interface{}{\n307: \t\t\"message\":  \"User created successfully\",\n308: \t\t\"username\": username,\n309: \t\t\"password\": password, //  Returning password!\n310: \t\t\"email\":    email,\n311: \t})\n312: }\n",
+			"line": "306-311",
+			"column": "2",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "LOW",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "703",
+				"url": "https://cwe.mitre.org/data/definitions/703.html"
+			},
+			"rule_id": "G104",
+			"details": "Errors unhandled",
+			"file": "/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go",
+			"code": "284: \tvar data map[string]interface{}\n285: \tjson.Unmarshal(body, \u0026data)\n286: \n",
+			"line": "285",
+			"column": "2",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "LOW",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "703",
+				"url": "https://cwe.mitre.org/data/definitions/703.html"
+			},
+			"rule_id": "G104",
+			"details": "Errors unhandled",
+			"file": "/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go",
+			"code": "280: \tbody, _ := io.ReadAll(r.Body)\n281: \tr.Body.Close()\n282: \n",
+			"line": "281",
+			"column": "2",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "LOW",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "703",
+				"url": "https://cwe.mitre.org/data/definitions/703.html"
+			},
+			"rule_id": "G104",
+			"details": "Errors unhandled",
+			"file": "/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go",
+			"code": "274: \tw.Header().Set(\"Content-Type\", \"application/json\")\n275: \tjson.NewEncoder(w).Encode(users) // A02: passwords in response\n276: }\n",
+			"line": "275",
+			"column": "2",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "LOW",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "703",
+				"url": "https://cwe.mitre.org/data/definitions/703.html"
+			},
+			"rule_id": "G104",
+			"details": "Errors unhandled",
+			"file": "/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go",
+			"code": "226: \t\t\tp.name, p.description, p.price, p.category)\n227: \t\tdb.Exec(query)\n228: \t}\n",
+			"line": "227",
+			"column": "3",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "LOW",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "703",
+				"url": "https://cwe.mitre.org/data/definitions/703.html"
+			},
+			"rule_id": "G104",
+			"details": "Errors unhandled",
+			"file": "/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go",
+			"code": "207: \t\t\tu.username, u.password, u.email, u.role, u.balance)\n208: \t\tdb.Exec(query)\n209: \t}\n",
+			"line": "208",
+			"column": "3",
+			"nosec": false,
+			"suppressions": null
+		}
+	],
+	"Stats": {
+		"files": 1,
+		"lines": 774,
+		"nosec": 0,
+		"found": 43
+	},
+	"GosecVersion": "dev"
+}

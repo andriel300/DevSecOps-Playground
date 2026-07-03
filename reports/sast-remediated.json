@@ -1,0 +1,76 @@
+{
+	"Golang errors": {},
+	"Issues": [
+		{
+			"severity": "LOW",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "117",
+				"url": "https://cwe.mitre.org/data/definitions/117.html"
+			},
+			"rule_id": "G706",
+			"details": "Log injection via taint analysis",
+			"file": "/home/diel/Projects/DevSecOps-Playground/remediated/middleware.go",
+			"code": "241: \t\t// Structured log format\n242: \t\tlog.Printf(\"[%s] %s %s %d %s\",\n243: \t\t\tr.Method,\n",
+			"line": "242",
+			"column": "13",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "LOW",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "703",
+				"url": "https://cwe.mitre.org/data/definitions/703.html"
+			},
+			"rule_id": "G104",
+			"details": "Errors unhandled",
+			"file": "/home/diel/Projects/DevSecOps-Playground/remediated/handlers.go",
+			"code": "394: \n395: \tw.Write(jsonData)\n396: }\n",
+			"line": "395",
+			"column": "2",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "LOW",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "703",
+				"url": "https://cwe.mitre.org/data/definitions/703.html"
+			},
+			"rule_id": "G104",
+			"details": "Errors unhandled",
+			"file": "/home/diel/Projects/DevSecOps-Playground/remediated/database.go",
+			"code": "46: \tif err := db.seedData(); err != nil {\n47: \t\tconn.Close()\n48: \t\treturn nil, fmt.Errorf(\"failed to seed data: %w\", err)\n",
+			"line": "47",
+			"column": "3",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "LOW",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "703",
+				"url": "https://cwe.mitre.org/data/definitions/703.html"
+			},
+			"rule_id": "G104",
+			"details": "Errors unhandled",
+			"file": "/home/diel/Projects/DevSecOps-Playground/remediated/database.go",
+			"code": "41: \tif err := db.initSchema(); err != nil {\n42: \t\tconn.Close()\n43: \t\treturn nil, fmt.Errorf(\"failed to initialize schema: %w\", err)\n",
+			"line": "42",
+			"column": "3",
+			"nosec": false,
+			"suppressions": null
+		}
+	],
+	"Stats": {
+		"files": 7,
+		"lines": 1653,
+		"nosec": 0,
+		"found": 4
+	},
+	"GosecVersion": "dev"
+}

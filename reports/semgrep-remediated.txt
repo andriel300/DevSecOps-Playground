@@ -1,0 +1,67 @@
+ 
+ 
+┌─────────────────┐
+│ 9 Code Findings │
+└─────────────────┘
+ 
+ remediated/database.go
+ rules.go-bcrypt-not-used
+ [Blocking]
+ bcrypt is imported but appears unused in password hashing contexts. All passwords MUST be hashed
+ with bcrypt before storage. Importing bcrypt without using it for hashing provides no security 
+ benefit. OWASP A02. 
+ 
+ 10┆ import (
+ 11┆ "database/sql"
+ 12┆ "errors"
+ 13┆ "fmt"
+ 14┆ "time"
+ 15┆
+ 16┆ _ "github.com/mattn/go-sqlite3"
+ 17┆ "golang.org/x/crypto/bcrypt"
+ 
+ rules.go-no-role-check
+ [Blocking]
+ No role-based access control (RBAC) check found near user ID lookup. Access to user-specific data
+ should verify that the requester owns the resource or has admin role. OWASP A01. 
+ 
+ 252┆ return db.GetUserByID(int(id))
+ 
+ remediated/dto.go
+ rules.go-password-in-json-response
+ [Blocking]
+ Password or secret field included in JSON response. Never return passwords, tokens, or hashes in API
+ responses. Use DTOs that exclude sensitive fields. OWASP A02. 
+ 
+ 40┆ Password string `json:"password"`
+ ⋮┆----------------------------------------
+ 103┆ Password string `json:"password"`
+ 
+ remediated/handlers.go
+ rules.go-no-auth-on-mux-route
+ [Blocking]
+ API handler registered on mux without explicit authentication middleware. Sensitive endpoints should
+ require JWT validation. Consider using an auth middleware wrapper for admin/user routes. OWASP A01 
+ (Broken Access Control). 
+ 
+ 53┆ mux.HandleFunc("GET /api/users/me", s.handleGetCurrentUser)
+ ⋮┆----------------------------------------
+ 54┆ mux.HandleFunc("GET /api/users", s.handleListUsers)
+ ⋮┆----------------------------------------
+ 55┆ mux.HandleFunc("GET /api/users/{id}", s.handleGetUser)
+ 
+ rules.go-no-role-check
+ [Blocking]
+ No role-based access control (RBAC) check found near user ID lookup. Access to user-specific data
+ should verify that the requester owns the resource or has admin role. OWASP A01. 
+ 
+ 229┆ user, err := s.db.GetUserByID(id)
+ 
+ remediated/middleware.go
+ rules.go-unvalidated-json-body
+ [Blocking]
+ Missing input validation after JSON unmarshal. API input should be validated before processing.
+ Consider using DTOs with validation methods. OWASP A04 (Insecure Design). 
+ 
+ 81┆ if err := json.Unmarshal(payloadJSON, &claims); err != nil {
+

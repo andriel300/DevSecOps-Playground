@@ -1,0 +1,218 @@
+ 
+ 
+┌──────────────────┐
+│ 34 Code Findings │
+└──────────────────┘
+ 
+ vulnerable/main.go
+ rules.go-bcrypt-not-used
+ [Blocking]
+ bcrypt is imported but appears unused in password hashing contexts. All passwords MUST be hashed
+ with bcrypt before storage. Importing bcrypt without using it for hashing provides no security 
+ benefit. OWASP A02. 
+ 
+ 23┆ import (
+ 24┆ "database/sql"
+ 25┆ "encoding/json"
+ 26┆ "fmt"
+ 27┆ "io"
+ 28┆ "log"
+ 29┆ "net/http"
+ 30┆ "os"
+ 31┆ "strings"
+ 32┆ "time"
+ [hid 5 additional lines, adjust with --max-lines-per-finding] 
+ 
+ rules.go-hardcoded-jwt-secret
+ [Blocking]
+ Hardcoded JWT secret detected. JWT signing keys should be loaded from environment variables or a
+ secrets manager. OWASP A02 (Cryptographic Failures). 
+ 
+ 49┆ var jwtSecret = "super-secret-key"
+ 
+ rules.go-secret-in-global-var
+ [Blocking]
+ Potential secret stored in a global variable. Secrets in global state are at risk of exposure via
+ debug endpoints or panic recovery. Use a config struct loaded from env vars. OWASP A05. 
+ 
+ 49┆ var jwtSecret = "super-secret-key"
+ 
+ rules.go-hardcoded-creds-pattern
+ [Blocking]
+ Potential hardcoded credentials detected. Avoid including literal credential strings like passwords
+ and secrets in source code. OWASP A02 + A07. 
+ 
+ 54┆ "password": "admin123", // Weak credentials
+ 
+ rules.go-password-in-json-response
+ [Blocking]
+ Password or secret field included in JSON response. Never return passwords, tokens, or hashes in API
+ responses. Use DTOs that exclude sensitive fields. OWASP A02. 
+ 
+ 65┆ Password string `json:"password"` // Plain text password exposed!
+ 
+ rules.go-panic-in-main
+ [Blocking]
+ panic() in main function can expose stack traces and crash the server. Use proper error handling
+ with log.Fatalf() or graceful shutdown. OWASP A05. 
+ 
+ 91┆ panic(fmt.Sprintf("Failed to connect to database: %v", err))
+ 
+ rules.go-no-auth-on-mux-route
+ [Blocking]
+ API handler registered on mux without explicit authentication middleware. Sensitive endpoints should
+ require JWT validation. Consider using an auth middleware wrapper for admin/user routes. OWASP A01 
+ (Broken Access Control). 
+ 
+ 110┆ mux.HandleFunc("/api/users", usersHandler) // A01, A03
+ ⋮┆----------------------------------------
+ 111┆ mux.HandleFunc("/api/users/", userByIDHandler) // A01, A03
+ 
+ rules.go-debug-endpoint-exposed
+ [Blocking]
+ Debug endpoint detected in production code. Debug handlers expose sensitive system information (env
+ vars, config, credentials). Remove or restrict to internal/admin networks only. OWASP A05. 
+ 
+ 117┆ mux.HandleFunc("/api/debug", debugHandler) // A05
+ 
+ rules.go-no-auth-on-mux-route
+ [Blocking]
+ API handler registered on mux without explicit authentication middleware. Sensitive endpoints should
+ require JWT validation. Consider using an auth middleware wrapper for admin/user routes. OWASP A01 
+ (Broken Access Control). 
+ 
+ 117┆ mux.HandleFunc("/api/debug", debugHandler) // A05
+ 
+ rules.go-panic-in-main
+ [Blocking]
+ panic() in main function can expose stack traces and crash the server. Use proper error handling
+ with log.Fatalf() or graceful shutdown. OWASP A05. 
+ 
+ 137┆ panic(err) // A05: Stack trace exposure on server error
+ 
+ rules.go-cors-wildcard
+ [Blocking]
+ CORS configured with wildcard origin ('*'). This allows any website to make cross-origin requests.
+ In production, restrict to specific origins. OWASP A05 (Security Misconfiguration). 
+ 
+ 147┆ w.Header().Set("Access-Control-Allow-Origin", "*")
+ 
+ rules.go-cors-wildcard-methods
+ [Blocking]
+ CORS configured with wildcard methods ('*'). Restrict to specific HTTP methods (GET, POST, PUT,
+ DELETE). OWASP A05. 
+ 
+ 148┆ w.Header().Set("Access-Control-Allow-Methods", "*")
+ 
+ rules.go-panic-in-main
+ [Blocking]
+ panic() in main function can expose stack traces and crash the server. Use proper error handling
+ with log.Fatalf() or graceful shutdown. OWASP A05. 
+ 
+ 177┆ panic(fmt.Sprintf("Failed to create users table: %v", err))
+ ⋮┆----------------------------------------
+ 190┆ panic(fmt.Sprintf("Failed to create products table: %v", err))
+ 
+ rules.go-unvalidated-json-unmarshal
+ [Blocking]
+ JSON unmarshaling into map[string]interface{} without validation. User input should be validated
+ against a defined DTO struct with field-level validation rules. OWASP A04 (Insecure Design). 
+ 
+ 284┆ var data map[string]interface{}
+ 285┆ json.Unmarshal(body, &data)
+ 
+ rules.go-unvalidated-json-body
+ [Blocking]
+ Missing input validation after JSON unmarshal. API input should be validated before processing.
+ Consider using DTOs with validation methods. OWASP A04 (Insecure Design). 
+ 
+ 285┆ json.Unmarshal(body, &data)
+ 
+ rules.go-type-assertion-without-check
+ [Blocking]
+ Type assertion without ok check on user input. If the value is missing or of a different type, this
+ will panic and crash the server. Always use the comma-ok idiom: val, ok := data["key"].(string). 
+ OWASP A04 (Insecure Design). 
+ 
+ 287┆ username := data["username"].(string)
+ ⋮┆----------------------------------------
+ 289┆ password := data["password"].(string) // No hashing!
+ ⋮┆----------------------------------------
+ 290┆ email := data["email"].(string)
+ 
+ rules.go-unvalidated-json-body
+ [Blocking]
+ Missing input validation after JSON unmarshal. API input should be validated before processing.
+ Consider using DTOs with validation methods. OWASP A04 (Insecure Design). 
+ 
+ 433┆ json.Unmarshal(body, &p) // A04: No validation!
+ 
+ rules.go-password-in-json-response
+ [Blocking]
+ Password or secret field included in JSON response. Never return passwords, tokens, or hashes in API
+ responses. Use DTOs that exclude sensitive fields. OWASP A02. 
+ 
+ 494┆ Password string `json:"password"`
+ 
+ rules.go-unvalidated-json-body
+ [Blocking]
+ Missing input validation after JSON unmarshal. API input should be validated before processing.
+ Consider using DTOs with validation methods. OWASP A04 (Insecure Design). 
+ 
+ 496┆ json.Unmarshal(body, &creds)
+ 
+ rules.go-custom-base64-jwt
+ [Blocking]
+ Custom base64-encoded JWT implementation detected. JWT tokens must use proper cryptographic signing
+ (HMAC-SHA256, RS256, ES256) via the golang-jwt library. OWASP A02 + A08. 
+ 
+ 531┆ header := base64Encode(`{"alg":"HS256","typ":"JWT"}`)
+ ⋮┆----------------------------------------
+ 532┆ payload := base64Encode(fmt.Sprintf(`{"username":"%s","role":"%s","iat":%d}`,
+ 533┆ username, role, time.Now().Unix()))
+ ⋮┆----------------------------------------
+ 535┆ signature := base64Encode(fmt.Sprintf("%s.%s.%s", header, payload, jwtSecret))
+ ⋮┆----------------------------------------
+ 548┆ expectedSig := base64Encode(fmt.Sprintf("%s.%s.%s", parts[0], parts[1], jwtSecret))
+ 
+ rules.go-unvalidated-json-body
+ [Blocking]
+ Missing input validation after JSON unmarshal. API input should be validated before processing.
+ Consider using DTOs with validation methods. OWASP A04 (Insecure Design). 
+ 
+ 560┆ json.Unmarshal([]byte(payload), &claims)
+ 
+ rules.go-unvalidated-json-unmarshal
+ [Blocking]
+ JSON unmarshaling into map[string]interface{} without validation. User input should be validated
+ against a defined DTO struct with field-level validation rules. OWASP A04 (Insecure Design). 
+ 
+ 579┆ var data map[string]interface{}
+ 580┆ json.Unmarshal(body, &data)
+ 
+ rules.go-unvalidated-json-body
+ [Blocking]
+ Missing input validation after JSON unmarshal. API input should be validated before processing.
+ Consider using DTOs with validation methods. OWASP A04 (Insecure Design). 
+ 
+ 580┆ json.Unmarshal(body, &data)
+ 
+ rules.go-type-assertion-without-check
+ [Blocking]
+ Type assertion without ok check on user input. If the value is missing or of a different type, this
+ will panic and crash the server. Always use the comma-ok idiom: val, ok := data["key"].(string). 
+ OWASP A04 (Insecure Design). 
+ 
+ 582┆ username := data["username"].(string)
+ ⋮┆----------------------------------------
+ 583┆ password := data["password"].(string) // A02: Plain text!
+ ⋮┆----------------------------------------
+ 584┆ email := data["email"].(string)
+ 
+ rules.go-environ-exposure
+ [Blocking]
+ os.Environ() is being used in an HTTP handler context. This exposes ALL environment variables 
+ (including secrets) to API clients. Remove this or restrict to admin-only in production. OWASP A05.
+ 
+ 617┆ "environment": os.Environ(), // A05: ALL environment variables exposed!
+

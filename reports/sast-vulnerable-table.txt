@@ -1,0 +1,333 @@
+Results:
+
+
+[/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go:657] - G704 (CWE-918): SSRF via taint analysis (Confidence: HIGH, Severity: HIGH)
+    656: 
+  > 657: 	resp, err := client.Get(targetURL)
+    658: 	if err != nil {
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go:461] - G701 (CWE-89): SQL injection via taint analysis (Confidence: HIGH, Severity: HIGH)
+    460: 
+  > 461: 	rows, err := db.Query(sqlQuery)
+    462: 	if err != nil {
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go:394] - G701 (CWE-89): SQL injection via taint analysis (Confidence: HIGH, Severity: HIGH)
+    393: 			query = fmt.Sprintf("SELECT id, name, description, price, category FROM products WHERE category = '%s'", category)
+  > 394: 			rows, err = db.Query(query)
+    395: 		} else {
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go:362] - G701 (CWE-89): SQL injection via taint analysis (Confidence: HIGH, Severity: HIGH)
+    361: 
+  > 362: 	row := db.QueryRow(query)
+    363: 
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go:332] - G701 (CWE-89): SQL injection via taint analysis (Confidence: HIGH, Severity: HIGH)
+    331: 
+  > 332: 	row := db.QueryRow(query)
+    333: 
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go:135] - G114 (CWE-676): Use of net/http serve function that has no support for setting timeouts (Confidence: HIGH, Severity: MEDIUM)
+    134: 	// A09: No error logging on server shutdown
+  > 135: 	err = http.ListenAndServe(":"+port, corsMiddleware(mux))
+    136: 	if err != nil {
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go:590-591] - G201 (CWE-89): SQL string formatting (Confidence: HIGH, Severity: MEDIUM)
+    589: 	// A03: SQL Injection in registration
+  > 590: 	query := fmt.Sprintf("INSERT INTO users (username, password, email, role, balance) VALUES ('%s', '%s', '%s', 'user', 0.0)",
+  > 591: 		username, password, email)
+    592: 
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go:499-500] - G201 (CWE-89): SQL string formatting (Confidence: HIGH, Severity: MEDIUM)
+    498: 	// A03: SQL Injection in login
+  > 499: 	query := fmt.Sprintf("SELECT id, username, password, email, role, balance FROM users WHERE username = '%s' AND password = '%s'",
+  > 500: 		creds.Username, creds.Password)
+    501: 
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go:458-459] - G201 (CWE-89): SQL string formatting (Confidence: HIGH, Severity: MEDIUM)
+    457: 	// A03: SQL Injection via search query
+  > 458: 	sqlQuery := fmt.Sprintf("SELECT id, name, description, price, category FROM products WHERE name LIKE '%%%s%%' OR description LIKE '%%%s%%'",
+  > 459: 		query, query)
+    460: 
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go:436-437] - G201 (CWE-89): SQL string formatting (Confidence: HIGH, Severity: MEDIUM)
+    435: 	// A03: SQL Injection in INSERT
+  > 436: 	query := fmt.Sprintf("INSERT INTO products (name, description, price, category) VALUES ('%s', '%s', %f, '%s')",
+  > 437: 		p.Name, p.Description, p.Price, p.Category)
+    438: 
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go:360] - G201 (CWE-89): SQL string formatting (Confidence: HIGH, Severity: MEDIUM)
+    359: 	// A03: SQL Injection
+  > 360: 	query := fmt.Sprintf("SELECT id, name, description, price, category FROM products WHERE id = %s", productID)
+    361: 
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go:330] - G201 (CWE-89): SQL string formatting (Confidence: HIGH, Severity: MEDIUM)
+    329: 	// A03: SQL Injection - string concatenation with user input
+  > 330: 	query := fmt.Sprintf("SELECT id, username, password, email, role, balance FROM users WHERE id = %s", userID)
+    331: 
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go:293-294] - G201 (CWE-89): SQL string formatting (Confidence: HIGH, Severity: MEDIUM)
+    292: 	// A03: SQL Injection via string concatenation
+  > 293: 	query := fmt.Sprintf("INSERT INTO users (username, password, email, role, balance) VALUES ('%s', '%s', '%s', 'user', 0.0)",
+  > 294: 		escapeSQL(username), escapeSQL(password), escapeSQL(email))
+    295: 
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go:225-226] - G201 (CWE-89): SQL string formatting (Confidence: HIGH, Severity: MEDIUM)
+    224: 		// A03: SQL Injection via string concatenation
+  > 225: 		query := fmt.Sprintf("INSERT OR IGNORE INTO products (name, description, price, category) VALUES ('%s', '%s', %f, '%s')",
+  > 226: 			p.name, p.description, p.price, p.category)
+    227: 		db.Exec(query)
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go:206-207] - G201 (CWE-89): SQL string formatting (Confidence: HIGH, Severity: MEDIUM)
+    205: 		// A03: SQL Injection via string concatenation
+  > 206: 		query := fmt.Sprintf("INSERT OR IGNORE INTO users (username, password, email, role, balance) VALUES ('%s', '%s', '%s', '%s', %f)",
+  > 207: 			u.username, u.password, u.email, u.role, u.balance)
+    208: 		db.Exec(query)
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go:347] - G117 (CWE-499): Marshaled struct field "Password" (JSON key "password") matches secret pattern (Confidence: MEDIUM, Severity: MEDIUM)
+    346: 	w.Header().Set("Content-Type", "application/json")
+  > 347: 	json.NewEncoder(w).Encode(u)
+    348: }
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go:275] - G117 (CWE-499): Marshaled struct field "Password" (JSON key "password") matches secret pattern (Confidence: MEDIUM, Severity: MEDIUM)
+    274: 	w.Header().Set("Content-Type", "application/json")
+  > 275: 	json.NewEncoder(w).Encode(users) // A02: passwords in response
+    276: }
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go:129] - G706 (CWE-117): Log injection via taint analysis (Confidence: HIGH, Severity: LOW)
+    128: 
+  > 129: 	log.Printf(" VULNERABLE API starting on :%s", port)
+    130: 	log.Printf(" WARNING: This API has intentional security vulnerabilities!")
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go:676-679] - G104 (CWE-703): Errors unhandled (Confidence: HIGH, Severity: LOW)
+    675: 	w.Header().Set("Content-Type", "application/json")
+  > 676: 	json.NewEncoder(w).Encode(map[string]string{
+  > 677: 		"status": "ok",
+  > 678: 		"version": "vulnerable-1.0",
+  > 679: 	})
+    680: }
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go:668] - G104 (CWE-703): Errors unhandled (Confidence: HIGH, Severity: LOW)
+    667: 	w.Header().Set("Content-Type", "text/plain")
+  > 668: 	w.Write(body)
+    669: }
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go:625] - G104 (CWE-703): Errors unhandled (Confidence: HIGH, Severity: LOW)
+    624: 
+  > 625: 	json.NewEncoder(w).Encode(info)
+    626: }
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go:601-604] - G104 (CWE-703): Errors unhandled (Confidence: HIGH, Severity: LOW)
+    600: 	w.WriteHeader(http.StatusCreated)
+  > 601: 	json.NewEncoder(w).Encode(map[string]string{
+  > 602: 		"message":  "Registration successful",
+  > 603: 		"username": username,
+  > 604: 	})
+    605: }
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go:580] - G104 (CWE-703): Errors unhandled (Confidence: HIGH, Severity: LOW)
+    579: 	var data map[string]interface{}
+  > 580: 	json.Unmarshal(body, &data)
+    581: 
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go:576] - G104 (CWE-703): Errors unhandled (Confidence: HIGH, Severity: LOW)
+    575: 	body, _ := io.ReadAll(r.Body)
+  > 576: 	r.Body.Close()
+    577: 
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go:560] - G104 (CWE-703): Errors unhandled (Confidence: HIGH, Severity: LOW)
+    559: 	}
+  > 560: 	json.Unmarshal([]byte(payload), &claims)
+    561: 
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go:519-523] - G104 (CWE-703): Errors unhandled (Confidence: HIGH, Severity: LOW)
+    518: 	w.Header().Set("Content-Type", "application/json")
+  > 519: 	json.NewEncoder(w).Encode(map[string]interface{}{
+  > 520: 		"token":    token,
+  > 521: 		"username": u.Username,
+  > 522: 		"role":     u.Role,
+  > 523: 	})
+    524: }
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go:496] - G104 (CWE-703): Errors unhandled (Confidence: HIGH, Severity: LOW)
+    495: 	}
+  > 496: 	json.Unmarshal(body, &creds)
+    497: 
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go:490] - G104 (CWE-703): Errors unhandled (Confidence: HIGH, Severity: LOW)
+    489: 	body, _ := io.ReadAll(r.Body)
+  > 490: 	r.Body.Close()
+    491: 
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go:476] - G104 (CWE-703): Errors unhandled (Confidence: HIGH, Severity: LOW)
+    475: 	w.Header().Set("Content-Type", "application/json")
+  > 476: 	json.NewEncoder(w).Encode(products)
+    477: }
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go:471] - G104 (CWE-703): Errors unhandled (Confidence: HIGH, Severity: LOW)
+    470: 		var p Product
+  > 471: 		rows.Scan(&p.ID, &p.Name, &p.Description, &p.Price, &p.Category)
+    472: 		products = append(products, p)
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go:447] - G104 (CWE-703): Errors unhandled (Confidence: HIGH, Severity: LOW)
+    446: 	w.WriteHeader(http.StatusCreated)
+  > 447: 	json.NewEncoder(w).Encode(map[string]string{"message": "Product created"})
+    448: }
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go:433] - G104 (CWE-703): Errors unhandled (Confidence: HIGH, Severity: LOW)
+    432: 	var p Product
+  > 433: 	json.Unmarshal(body, &p) // A04: No validation!
+    434: 
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go:430] - G104 (CWE-703): Errors unhandled (Confidence: HIGH, Severity: LOW)
+    429: 	body, _ := io.ReadAll(r.Body)
+  > 430: 	r.Body.Close()
+    431: 
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go:414] - G104 (CWE-703): Errors unhandled (Confidence: HIGH, Severity: LOW)
+    413: 		w.Header().Set("Content-Type", "application/json")
+  > 414: 		json.NewEncoder(w).Encode(products)
+    415: 		return
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go:409] - G104 (CWE-703): Errors unhandled (Confidence: HIGH, Severity: LOW)
+    408: 			var p Product
+  > 409: 			rows.Scan(&p.ID, &p.Name, &p.Description, &p.Price, &p.Category)
+    410: 			products = append(products, p)
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go:376] - G104 (CWE-703): Errors unhandled (Confidence: HIGH, Severity: LOW)
+    375: 	w.Header().Set("Content-Type", "application/json")
+  > 376: 	json.NewEncoder(w).Encode(p)
+    377: }
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go:347] - G104 (CWE-703): Errors unhandled (Confidence: HIGH, Severity: LOW)
+    346: 	w.Header().Set("Content-Type", "application/json")
+  > 347: 	json.NewEncoder(w).Encode(u)
+    348: }
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go:306-311] - G104 (CWE-703): Errors unhandled (Confidence: HIGH, Severity: LOW)
+    305: 	w.WriteHeader(http.StatusCreated)
+  > 306: 	json.NewEncoder(w).Encode(map[string]interface{}{
+  > 307: 		"message":  "User created successfully",
+  > 308: 		"username": username,
+  > 309: 		"password": password, //  Returning password!
+  > 310: 		"email":    email,
+  > 311: 	})
+    312: }
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go:285] - G104 (CWE-703): Errors unhandled (Confidence: HIGH, Severity: LOW)
+    284: 	var data map[string]interface{}
+  > 285: 	json.Unmarshal(body, &data)
+    286: 
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go:281] - G104 (CWE-703): Errors unhandled (Confidence: HIGH, Severity: LOW)
+    280: 	body, _ := io.ReadAll(r.Body)
+  > 281: 	r.Body.Close()
+    282: 
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go:275] - G104 (CWE-703): Errors unhandled (Confidence: HIGH, Severity: LOW)
+    274: 	w.Header().Set("Content-Type", "application/json")
+  > 275: 	json.NewEncoder(w).Encode(users) // A02: passwords in response
+    276: }
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go:227] - G104 (CWE-703): Errors unhandled (Confidence: HIGH, Severity: LOW)
+    226: 			p.name, p.description, p.price, p.category)
+  > 227: 		db.Exec(query)
+    228: 	}
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/vulnerable/main.go:208] - G104 (CWE-703): Errors unhandled (Confidence: HIGH, Severity: LOW)
+    207: 			u.username, u.password, u.email, u.role, u.balance)
+  > 208: 		db.Exec(query)
+    209: 	}
+
+Autofix: 
+
+Summary:
+  Gosec  : dev
+  Files  : 1
+  Lines  : 774
+  Nosec  : 0
+  Issues : 43
+

@@ -1,0 +1,38 @@
+Results:
+
+
+[/home/diel/Projects/DevSecOps-Playground/remediated/middleware.go:242] - G706 (CWE-117): Log injection via taint analysis (Confidence: HIGH, Severity: LOW)
+    241: 		// Structured log format
+  > 242: 		log.Printf("[%s] %s %s %d %s",
+    243: 			r.Method,
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/remediated/handlers.go:395] - G104 (CWE-703): Errors unhandled (Confidence: HIGH, Severity: LOW)
+    394: 
+  > 395: 	w.Write(jsonData)
+    396: }
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/remediated/database.go:47] - G104 (CWE-703): Errors unhandled (Confidence: HIGH, Severity: LOW)
+    46: 	if err := db.seedData(); err != nil {
+  > 47: 		conn.Close()
+    48: 		return nil, fmt.Errorf("failed to seed data: %w", err)
+
+Autofix: 
+
+[/home/diel/Projects/DevSecOps-Playground/remediated/database.go:42] - G104 (CWE-703): Errors unhandled (Confidence: HIGH, Severity: LOW)
+    41: 	if err := db.initSchema(); err != nil {
+  > 42: 		conn.Close()
+    43: 		return nil, fmt.Errorf("failed to initialize schema: %w", err)
+
+Autofix: 
+
+Summary:
+  Gosec  : dev
+  Files  : 7
+  Lines  : 1653
+  Nosec  : 0
+  Issues : 4
+
