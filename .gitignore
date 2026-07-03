@@ -1,0 +1,44 @@
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+vulnerable/vulnerable
+remediated/remediated
+vulnerable/vulnerable.exe
+remediated/remediated.exe
+
+# Test binary, built with `go test -c`
+*.test
+
+# Output of the go coverage tool
+*.out
+
+# Dependency directories
+vendor/
+node_modules/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+*.env.local
+
+# SQLite databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Coverage
+coverage.html
+coverage.out
