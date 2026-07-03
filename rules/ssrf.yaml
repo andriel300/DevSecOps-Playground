@@ -1,0 +1,44 @@
+rules:
+  - id: go-ssrf-unvalidated-url
+    languages:
+      - go
+    severity: ERROR
+    message: >
+      Potential SSRF vulnerability: URL from user input is used in an HTTP
+      request without validation. An attacker could make requests to internal
+      services (localhost, cloud metadata endpoints). Use an allowlist of
+      permitted URLs or domains. OWASP A10 (SSRF).
+    patterns:
+      - pattern-either:
+          - pattern: |
+              http.Get($URL)
+          - pattern: |
+              http.Post($URL, ...)
+          - pattern: |
+              http.PostForm($URL, ...)
+          - pattern: |
+              http.Head($URL)
+          - pattern: |
+              $CLIENT.Get($URL)
+          - pattern: |
+              $CLIENT.Post($URL, ...)
+          - pattern: |
+              $CLIENT.Do($REQ)
+      - metavariable-regex:
+          metavariable: $URL
+          regex: (?i).*(r\.URL\.Query|r\.FormValue|r\.PostFormValue|r\.Header|r\.Body|c\.Param).*
+
+  - id: go-ssrf-no-timeout
+    languages:
+      - go
+    severity: WARNING
+    message: >
+      HTTP client used for proxying user-supplied URLs without aggressive
+      timeout. SSRF attacks combined with slow responses can tie up server
+      resources. Set a short timeout (<= 5s). OWASP A10 + A05.
+    patterns:
+      - pattern: |
+          http.Client{Timeout: $TIMEOUT}
+      - metavariable-comparison:
+          metavariable: $TIMEOUT
+          comparison: $TIMEOUT > 5000000000

@@ -1,0 +1,71 @@
+rules:
+  - id: go-cors-wildcard
+    languages:
+      - go
+    severity: WARNING
+    message: >
+      CORS configured with wildcard origin ('*'). This allows any website to
+      make cross-origin requests. In production, restrict to specific origins.
+      OWASP A05 (Security Misconfiguration).
+    patterns:
+      - pattern: |
+          w.Header().Set("Access-Control-Allow-Origin", "*")
+      - pattern-not-inside: |
+          if len($ORIGINS) == 0 || $ORIGINS[0] == "*" {
+            ...
+          }
+
+  - id: go-cors-wildcard-methods
+    languages:
+      - go
+    severity: WARNING
+    message: >
+      CORS configured with wildcard methods ('*'). Restrict to specific HTTP
+      methods (GET, POST, PUT, DELETE). OWASP A05.
+    patterns:
+      - pattern: |
+          w.Header().Set("Access-Control-Allow-Methods", "*")
+
+  - id: go-stack-trace-exposure
+    languages:
+      - go
+    severity: ERROR
+    message: >
+      Stack trace or internal error details exposed in HTTP response. Error
+      messages should be generic to prevent information disclosure. Use a
+      structured error response instead. OWASP A05.
+    patterns:
+      - pattern-either:
+          - pattern: |
+              http.Error(w, fmt.Sprintf("...%v...", $ERR), ...)
+          - pattern: |
+              fmt.Fprint(w, fmt.Sprintf("...%v...", $ERR))
+      - metavariable-regex:
+          metavariable: $ERR
+          regex: (?i).*(err|error|panic|exception).*
+
+  - id: go-panic-in-main
+    languages:
+      - go
+    severity: ERROR
+    message: >
+      panic() in main function can expose stack traces and crash the server.
+      Use proper error handling with log.Fatalf() or graceful shutdown.
+      OWASP A05.
+    patterns:
+      - pattern: |
+          panic(...)
+
+  - id: go-environ-exposure
+    languages:
+      - go
+    severity: ERROR
+    message: >
+      os.Environ() is being used in an HTTP handler context. This exposes ALL
+      environment variables (including secrets) to API clients. Remove this
+      or restrict to admin-only in production. OWASP A05.
+    patterns:
+      - pattern: |
+          os.Environ()
+
+  # go-no-timeout-server removed: covered by gosec G112

@@ -1,0 +1,42 @@
+rules:
+  - id: go-no-auth-on-mux-route
+    languages:
+      - go
+    severity: WARNING
+    message: >
+      API handler registered on mux without explicit authentication middleware.
+      Sensitive endpoints should require JWT validation. Consider using an
+      auth middleware wrapper for admin/user routes. OWASP A01 (Broken Access
+      Control).
+    patterns:
+      - pattern: |
+          mux.HandleFunc($PATH, $HANDLER)
+      - metavariable-regex:
+          metavariable: $PATH
+          regex: (?i).*(users|admin|config|debug|internal|private).*
+      - pattern-not-inside: |
+          mux.HandleFunc($PATH, AuthMiddleware(...))
+
+  - id: go-no-role-check
+    languages:
+      - go
+    severity: ERROR
+    message: >
+      No role-based access control (RBAC) check found near user ID lookup.
+      Access to user-specific data should verify that the requester owns the
+      resource or has admin role. OWASP A01.
+    patterns:
+      - pattern: "$DB.GetUserByID($ID)"
+      - pattern-not-inside: 'if $CLAIMS.Role != "admin" { ... }'
+
+  - id: go-debug-endpoint-exposed
+    languages:
+      - go
+    severity: ERROR
+    message: >
+      Debug endpoint detected in production code. Debug handlers expose
+      sensitive system information (env vars, config, credentials). Remove
+      or restrict to internal/admin networks only. OWASP A05.
+    patterns:
+      - pattern: |
+          mux.HandleFunc("/api/debug", ...)

@@ -1,0 +1,32 @@
+rules:
+  - id: go-custom-base64-jwt
+    languages:
+      - go
+    severity: ERROR
+    message: >
+      Custom base64-encoded JWT implementation detected. JWT tokens must use
+      proper cryptographic signing (HMAC-SHA256, RS256, ES256) via the
+      golang-jwt library. OWASP A02 + A08.
+    patterns:
+      - pattern: '$TOKEN := base64Encode(...)'
+      - pattern-not: '$TOKEN := base64.RawURLEncoding.EncodeToString(...)'
+
+  - id: go-bcrypt-not-used
+    languages:
+      - go
+    severity: WARNING
+    message: >
+      bcrypt is imported but appears unused in password hashing contexts.
+      All passwords MUST be hashed with bcrypt before storage. Importing
+      bcrypt without using it for hashing provides no security benefit.
+      OWASP A02.
+    patterns:
+      - pattern: |
+          import ("golang.org/x/crypto/bcrypt")
+      - pattern-not-inside: |
+          bcrypt.GenerateFromPassword(...)
+      - pattern-not-inside: |
+          bcrypt.CompareHashAndPassword(...)
+
+  # Rule removed - covered by go-password-in-json-response (JSON tag)
+  # and go-secret-in-global-var (global vars) in hardcoded-secrets.yaml

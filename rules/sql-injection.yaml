@@ -1,0 +1,68 @@
+rules:
+  - id: go-sql-injection-fmt-sprintf
+    languages:
+      - go
+    severity: ERROR
+    message: >
+      Potential SQL Injection detected: user input is interpolated into a SQL
+      query via fmt.Sprintf. Use parameterized queries (? placeholders) instead.
+      Severity: OWASP A03 (Injection)
+    patterns:
+      - pattern-either:
+          - pattern: |
+              db.Query(fmt.Sprintf($SQL, $INPUT), ...)
+          - pattern: |
+              db.Exec(fmt.Sprintf($SQL, $INPUT), ...)
+          - pattern: |
+              db.QueryRow(fmt.Sprintf($SQL, $INPUT), ...)
+      - metavariable-regex:
+          metavariable: $SQL
+          regex: (?i).*(SELECT|INSERT|UPDATE|DELETE|CREATE|DROP|ALTER|EXEC).*
+      - metavariable-regex:
+          metavariable: $INPUT
+          regex: (?i).*(r\.URL\.Query|r\.FormValue|r\.PostFormValue|r\.Header|r\.Body|data\[|c\.Param|c\.Query).*
+
+  - id: go-sql-injection-string-concat
+    languages:
+      - go
+    severity: ERROR
+    message: >
+      Potential SQL Injection via string concatenation. User input is directly
+      concatenated into a SQL string. Use parameterized queries (? placeholders).
+      Severity: OWASP A03 (Injection)
+    patterns:
+      - pattern-either:
+          - pattern: |
+              db.Query($SQL + $INPUT)
+          - pattern: |
+              db.Exec($SQL + $INPUT)
+          - pattern: |
+              db.QueryRow($SQL + $INPUT)
+      - metavariable-regex:
+          metavariable: $SQL
+          regex: (?i).*(SELECT|INSERT|UPDATE|DELETE).*
+
+  - id: go-sql-injection-like-clause
+    languages:
+      - go
+    severity: ERROR
+    message: >
+      Potential SQL Injection via LIKE clause with fmt.Sprintf. Use parameterized
+      queries with ? placeholder even for LIKE patterns. OWASP A03.
+    patterns:
+      - pattern: |
+          db.Query(fmt.Sprintf("... LIKE '%%%s%%' ...", $INPUT), ...)
+      - pattern-not: |
+          db.Query("... LIKE ? ...", $INPUT)
+
+  - id: go-sql-injection-login
+    languages:
+      - go
+    severity: ERROR
+    message: >
+      SQL Injection in authentication query. String interpolation in login/WHERE
+      clause can bypass authentication entirely. Use parameterized queries.
+      OWASP A03 + A07.
+    patterns:
+      - pattern: |
+          db.QueryRow(fmt.Sprintf("... WHERE username = '%s' AND password = '%s'", $USER, $PASS))

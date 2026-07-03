@@ -1,0 +1,64 @@
+rules:
+  - id: go-unvalidated-json-unmarshal
+    languages:
+      - go
+    severity: WARNING
+    message: >
+      JSON unmarshaling into map[string]interface{} without validation. User
+      input should be validated against a defined DTO struct with field-level
+      validation rules. OWASP A04 (Insecure Design).
+    patterns:
+      - pattern: |
+          var $DATA map[string]interface{}
+          json.Unmarshal($BODY, &$DATA)
+      - pattern-not-inside: |
+          func $FUNC(...) error
+
+  - id: go-unvalidated-json-body
+    languages:
+      - go
+    severity: WARNING
+    message: >
+      Missing input validation after JSON unmarshal. API input should be
+      validated before processing. Consider using DTOs with validation methods.
+      OWASP A04 (Insecure Design).
+    patterns:
+      - pattern: |
+          json.Unmarshal($BODY, &$STRUCT)
+      - pattern-not-inside: |
+          json.Unmarshal($BODY, &$STRUCT)
+          $STRUCT.Validate()
+      - pattern-not-inside: |
+          json.Unmarshal($BODY, &$STRUCT)
+          if err := req.Validate(); err != nil { ... }
+
+  - id: go-weak-password-no-policy
+    languages:
+      - go
+    severity: WARNING
+    message: >
+      No password policy validation found near password field handling.
+      Passwords should have minimum length (8+), character diversity
+      (uppercase, lowercase, digit), and ideally special characters.
+      OWASP A07 (Auth Failures).
+    patterns:
+      - pattern: |
+          $PASS := $DATA["password"]
+      - pattern-not-inside: |
+          $PASS := $DATA["password"]
+          if len($PASS) < 8 { ... }
+
+  - id: go-type-assertion-without-check
+    languages:
+      - go
+    severity: ERROR
+    message: >
+      Type assertion without ok check on user input. If the value is missing
+      or of a different type, this will panic and crash the server. Always
+      use the comma-ok idiom: val, ok := data["key"].(string).
+      OWASP A04 (Insecure Design).
+    patterns:
+      - pattern: |
+          $DATA["$KEY"].(string)
+      - pattern-not-inside: |
+          $VAL, $OK := $DATA["$KEY"].(string)
